@@ -1,0 +1,334 @@
+/* --- Google Fonts & Reset --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background-color: #0b0b0b; /* 漆黒 */
+    color: #f0f0f0;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+ul { list-style: none; }
+img { max-width: 100%; height: auto; display: block; }
+
+/* --- 共通クラス --- */
+.container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+}
+.container.narrow { max-width: 800px; }
+
+.section-padding { padding: 120px 0; }
+
+.bg-dark { background-color: #141414; }
+
+/* 見出しスタイル */
+.section-header { margin-bottom: 60px; }
+.en-title {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: #3399ff;
+    letter-spacing: 0.1em;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+.section-header h3 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* ページ内サブタイトル */
+.page-sub-title {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    border-left: 5px solid #3399ff;
+    padding-left: 20px;
+    margin-top: 40px;
+    color: #fff;
+}
+.page-sub-title:first-child { margin-top: 0; }
+
+/* リンクボタン */
+.view-more-btn {
+    display: inline-flex;
+    align-items: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    margin-top: 20px;
+    border-bottom: 1px solid #666;
+    padding-bottom: 2px;
+    color: #aaa;
+}
+.view-more-btn:hover {
+    color: #3399ff;
+    border-color: #3399ff;
+}
+.view-more-btn .arrow { margin-left: 8px; transition: 0.3s; }
+.view-more-btn:hover .arrow { transform: translateX(5px); }
+
+/* --- ヘッダー --- */
+header {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 80px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.header-inner {
+    max-width: 1200px; margin: 0 auto; height: 100%;
+    display: flex; justify-content: space-between; align-items: center; padding: 0 24px;
+}
+header h1 a {
+    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.5rem; color: #fff; letter-spacing: -0.02em;
+}
+.dot { color: #3399ff; }
+
+.nav-list { display: flex; gap: 30px; }
+.nav-list li a {
+    font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.9rem; color: #ccc; position: relative;
+}
+.nav-list li a:hover, .nav-list li a.active { color: #fff; }
+
+.contact-btn {
+    background: #fff; color: #000 !important; padding: 10px 24px; border-radius: 50px; transition: 0.3s;
+}
+.contact-btn:hover { background: #3399ff; color: #fff !important; }
+
+/* --- Hero Section (3D背景) --- */
+#hero {
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background-color: #0b0b0b;
+}
+
+/* 3Dキャンバス設定 */
+#webgl-canvas {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1; /* 背景に配置 */
+    opacity: 0; /* JSでフェードイン */
+    transition: opacity 2s ease;
+}
+
+/* コンテンツエリア */
+.hero-container {
+    position: relative;
+    z-index: 2; /* キャンバスより手前 */
+    padding: 0 20px;
+    pointer-events: none; /* マウスを透過させて背景を動かせるようにする */
+}
+/* ボタンだけはクリック可能に */
+.hero-cta { pointer-events: auto; }
+
+.hero-sub {
+    font-family: 'Montserrat', sans-serif; font-weight: 600; color: #3399ff;
+    letter-spacing: 0.3em; margin-bottom: 24px; display: block;
+    text-transform: uppercase; font-size: 0.9rem; opacity: 0;
+}
+
+/* メインタイトル：白＋発光 */
+.hero-title {
+    font-size: 5rem;
+    line-height: 1.1;
+    font-weight: 700;
+    margin-bottom: 40px;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(51, 153, 255, 0.5), 0 0 40px rgba(0,0,0,0.5);
+    position: relative;
+}
+.hero-title .char { display: inline-block; }
+
+.hero-lead {
+    font-size: 1.1rem; color: #e0e0e0; margin-bottom: 50px; line-height: 2; opacity: 0;
+}
+
+.hero-cta {
+    display: flex; gap: 20px; justify-content: center; opacity: 0;
+}
+
+.primary-btn {
+    background: #3399ff; color: #fff; padding: 16px 40px; border-radius: 50px;
+    font-weight: 700; font-family: 'Montserrat', sans-serif;
+    box-shadow: 0 0 20px rgba(51, 153, 255, 0.4);
+    pointer-events: auto;
+}
+.primary-btn:hover { background: #fff; color: #000; box-shadow: 0 0 30px rgba(255, 255, 255, 0.6); }
+
+.secondary-btn {
+    border: 1px solid #fff; color: #fff; padding: 16px 40px; border-radius: 50px;
+    font-weight: 700; font-family: 'Montserrat', sans-serif;
+    pointer-events: auto;
+}
+.secondary-btn:hover { background: #fff; color: #000; }
+
+.scroll-down {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    z-index: 2; color: #aaa; font-family: 'Montserrat', sans-serif; font-size: 0.8rem;
+    pointer-events: none;
+}
+.scroll-down .line { width: 1px; height: 80px; background: #666; margin: 10px auto 0; }
+
+/* --- 背景パララックス透かし設定 --- */
+.relative-section {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+.parallax-bg-wrap {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 120%; /* 動き用マージン */
+    z-index: -1;
+    opacity: 0.15; /* 透かし具合 */
+    pointer-events: none;
+    mix-blend-mode: luminosity; /* モノクロで馴染ませる */
+}
+.parallax-img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+}
+.relative-section .container { position: relative; z-index: 2; }
+
+
+/* --- その他コンテンツ --- */
+.service-features {
+    display: flex; justify-content: space-between; gap: 30px;
+}
+.feature-item {
+    background: #141414; border: 1px solid #333; padding: 40px 30px;
+    border-radius: 4px; width: 32%; transition: 0.3s;
+}
+.feature-item:hover { border-color: #3399ff; transform: translateY(-5px); }
+.feature-item h4 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; color: #fff; margin-bottom: 15px; }
+.feature-item p { color: #999; font-size: 0.95rem; }
+
+.text-block p { color: #ccc; margin-bottom: 24px; }
+
+/* 下層ページヘッダー（画像入り） */
+.page-header {
+    padding: 200px 0 80px;
+    background-color: #0b0b0b;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+.page-header h2 { font-size: 3.5rem; color: #fff; margin-bottom: 10px; font-weight: 700; font-family: 'Montserrat', sans-serif; position: relative; z-index: 2; }
+.page-header p { color: #ccc; position: relative; z-index: 2; }
+.breadcrumbs { padding: 20px 0; border-bottom: 1px solid #333; color: #666; font-size: 0.9rem; background: #0b0b0b; position: relative; z-index: 2; }
+
+/* Company */
+.ceo-message { display: flex; gap: 40px; margin-bottom: 60px; }
+.ceo-img { width: 40%; flex-shrink: 0; }
+.ceo-text { width: 60%; }
+.ceo-text h4 { font-size: 1.5rem; margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px; color: #fff; }
+.company-dl .row { display: flex; border-bottom: 1px solid #333; padding: 15px 0; }
+.company-dl dt { width: 30%; font-weight: 700; color: #fff; }
+.company-dl dd { width: 70%; color: #ccc; }
+
+/* Service */
+.tech-detail { display: flex; justify-content: space-between; align-items: center; margin-bottom: 80px; }
+.tech-detail.reverse { flex-direction: row-reverse; }
+.tech-img-placeholder, .visual-placeholder {
+    width: 48%; height: 300px; background: #1a1a1a; border: 1px solid #333;
+    display: flex; justify-content: center; align-items: center; border-radius: 4px; color: #555;
+}
+.visual-placeholder img { width: 100%; height: 100%; object-fit: cover; }
+.tech-desc { width: 48%; }
+.tech-desc h4 { font-size: 1.5rem; margin-bottom: 20px; color: #fff; }
+.tech-desc p { color: #ccc; }
+
+/* Philosophy */
+.goal-box {
+    border: 1px solid #3399ff; padding: 40px; text-align: center;
+    background: rgba(51, 153, 255, 0.05); margin-top: 30px;
+}
+.goal-main { font-size: 2rem; color: #3399ff; font-weight: 700; margin-bottom: 20px; }
+.goal-desc { color: #ccc; text-align: left; }
+
+/* Contact */
+.form-wrapper { background: #fff; padding: 10px; border-radius: 12px; overflow: hidden; } /* フォームは白背景 */
+.contact-info-area { text-align: center; }
+.email-link { font-size: 1.5rem; font-weight: 700; color: #3399ff; font-family: 'Montserrat', sans-serif; }
+
+/* フッター */
+footer {
+    background: #000; border-top: 1px solid #333; padding: 40px 0; text-align: center; color: #666; font-size: 0.8rem;
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+    .header-inner { padding: 0 16px; }
+    .nav-list { display: none; }
+    .hero-title { font-size: 3rem; }
+    .hero-sub { letter-spacing: 0.2em; font-size: 0.8rem; }
+    .hero-cta { flex-direction: column; gap: 15px; }
+    .primary-btn, .secondary-btn { width: 100%; max-width: 300px; margin: 0 auto; }
+    .service-features, .ceo-message, .tech-detail, .tech-detail.reverse { flex-direction: column; }
+    .feature-item, .ceo-img, .ceo-text, .tech-img-placeholder, .visual-placeholder, .tech-desc { width: 100%; }
+    .ceo-img, .tech-img-placeholder { margin-bottom: 20px; }
+}
+/* ==============================================
+   以下、パフォーマンス改善・軽量化用 (末尾に追記)
+   ============================================== */
+
+/* 1. スクロールバーのガタつき防止 */
+body {
+    overscroll-behavior: none; 
+}
+
+/* 2. 背景パララックス画像の最適化 (GPU使用を強制) */
+.parallax-bg-wrap {
+    will-change: transform; /* ブラウザに「動くよ」と教える */
+    transform: translateZ(0); /* ハードウェアアクセラレーション有効化 */
+}
+
+/* 3. 画像自体の描画コスト削減 */
+.parallax-img {
+    backface-visibility: hidden; /* 裏面の描画を省略 */
+}
+
+/* 4. Three.jsキャンバスのマウス判定除外 */
+#webgl-canvas {
+    pointer-events: none; /* マウスイベントを無視して負荷を下げる */
+}
+
+/* 5. ヒーロータイトルの文字アニメーション負荷軽減 */
+.hero-title .char {
+    will-change: transform, opacity, filter;
+}
+/* --- 文字の視認性向上 (末尾に追記) --- */
+
+/* タイトル文字の影を強化して、3D背景と分離させる */
+.hero-title {
+    text-shadow: 
+        0 0 10px rgba(0,0,0, 0.8), /* 黒い影で輪郭を強調 */
+        0 0 30px rgba(51, 153, 255, 0.6); /* 青い発光 */
+    z-index: 10; /* 確実に手前に表示 */
+}
+
+/* サブタイトルやリード文も読みやすく */
+.hero-sub, .hero-lead {
+    text-shadow: 0 2px 5px rgba(0,0,0, 0.8);
+    position: relative;
+    z-index: 10;
+}
